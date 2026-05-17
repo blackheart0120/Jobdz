@@ -1,0 +1,476 @@
+<!-- Font Awesome للأيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts (Cairo) -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary: #8b5cf6; /* بنفسجي فاتح */
+        --primary-dark: #6d28d9;
+        --bg-dark: #0f172a;
+        --card-bg: #1e293b;
+        --text-light: #f1f5f9;
+        --accent-glow: rgba(139, 92, 246, 0.3);
+        --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+    }
+
+    /* --- Loading Screen --- */
+    #loader {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-dark);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    }
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid var(--card-bg);
+        border-top: 5px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* --- Custom Scrollbar --- */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+    /* --- Navbar --- */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+        font-size: 1.8rem;
+        font-weight: 900;
+        background: linear-gradient(45deg, var(--primary), #d8b4fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: flex; list-style: none; gap: 2rem; }
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-light);
+        font-weight: 600;
+        transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+    /* --- Hero Section --- */
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 10%;
+        background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+    }
+
+    .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.2; margin-bottom: 1.5rem; }
+    .hero span { color: var(--primary); text-shadow: 0 0 20px var(--accent-glow); }
+    .hero p { font-size: 1.2rem; opacity: 0.8; max-width: 700px; }
+
+    /* --- Search Bar --- */
+    .search-container {
+        width: 100%;
+        max-width: 900px;
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 3rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 15px var(--accent-glow);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .search-container input, .search-container select {
+        background: #0f172a;
+        border: 1px solid #334155;
+        color: white;
+        padding: 12px 15px;
+        border-radius: 12px;
+        outline: none;
+        transition: var(--transition);
+    }
+
+    .search-container input:focus { border-color: var(--primary); box-shadow: 0 0 10px var(--accent-glow); }
+
+    .btn-search {
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .btn-search:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+    /* --- Jobs Grid --- */
+    .section-title { text-align: center; margin: 5rem 0 3rem; font-size: 2.5rem; }
+    .jobs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        padding: 0 10% 5rem;
+    }
+
+    .job-card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .job-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 20px var(--accent-glow);
+    }
+
+    .job-card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .job-info { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; font-size: 0.9rem; opacity: 0.8; }
+    .job-info span { background: #334155; padding: 4px 12px; border-radius: 20px; }
+
+    .btn-apply {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        border-radius: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: var(--transition);
+    }
+    .btn-apply:hover { background: var(--primary); color: white; }
+
+    /* --- CV Upload Modal --- */
+    .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+        background: var(--card-bg);
+        padding: 3rem;
+        border-radius: 30px;
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+        animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .close-modal { position: absolute; top: 20px; left: 20px; cursor: pointer; font-size: 1.5rem; }
+
+    .upload-area {
+        border: 2px dashed #475569;
+        padding: 2rem;
+        text-align: center;
+        border-radius: 20px;
+        margin: 1.5rem 0;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+    .upload-area:hover { border-color: var(--primary); background: rgba(139, 92, 246, 0.05); }
+
+    /* --- Notifications --- */
+    #notification {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--primary);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        display: none;
+        animation: fadeInRight 0.5s ease;
+        z-index: 3000;
+    }
+
+    @keyframes fadeInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* --- Footer --- */
+    footer {
+        background: #020617;
+        padding: 5rem 10% 2rem;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-socials { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; }
+    .footer-socials i { font-size: 1.5rem; transition: var(--transition); cursor: pointer; }
+    .footer-socials i:hover { color: var(--primary); transform: scale(1.2); }
+
+    /* --- Scroll Animation --- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s all ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* --- Mobile Responsive --- */
+    @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .hero h1 { font-size: 2.5rem; }
+        .search-container { grid-template-columns: 1fr; margin-top: 2rem; }
+        .jobs-grid { grid-template-columns: 1fr; }
+    }
+</style>
+<!-- Loading Screen -->
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">DzJob.dz</div>
+    <ul class="nav-links">
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#jobs">الوظائف</a></li>
+        <li><a href="#">الشركات</a></li>
+        <li><a href="#footer">اتصل بنا</a></li>
+    </ul>
+    <div class="user-actions">
+        <button class="btn-apply" style="padding: 8px 20px; margin: 0;">دخول</button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1 class="reveal">ابحث عن <span>وظيفة أحلامك</span><br>في الجزائر</h1>
+    <p class="reveal">المنصة الأحدث لربط الكفاءات الجزائرية بأكبر الشركات الوطنية والعالمية.</p>
+
+    <!-- Search Bar -->
+    <div class="search-container reveal">
+        <input type="text" id="searchInput" placeholder="مسمى الوظيفة (مثلاً: مطور برمجيات)">
+        <select id="stateFilter">
+            <option value="">كل الولايات</option>
+            <option value="الجزائر">الجزائر العاصمة</option>
+            <option value="وهران">وهران</option>
+            <option value="قسنطينة">قسنطينة</option>
+            <option value="سطيف">سطيف</option>
+            <option value="بجاية">بجاية</option>
+        </select>
+        <select id="salaryFilter">
+            <option value="">الراتب المتوقع</option>
+            <option value="5">أقل من 5 ملايين</option>
+            <option value="10">5 - 10 ملايين</option>
+            <option value="15">+10 ملايين</option>
+        </select>
+        <button class="btn-search" onclick="filterJobs()">بحث سريع <i class="fas fa-search"></i></button>
+    </div>
+</section>
+
+<!-- Jobs Section -->
+<h2 class="section-title reveal" id="jobs">أحدث الوظائف المتاحة</h2>
+<div class="jobs-grid" id="jobsGrid">
+    <!-- الوظائف سيتم توليدها بواسطة JS -->
+</div>
+
+<!-- Modal Upload CV -->
+<div class="modal" id="applyModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2 style="margin-bottom: 1rem; color: var(--primary);">تقديم لطلب الوظيفة</h2>
+        <p>أرسل سيرتك الذاتية (PDF أو DOCX)</p>
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary);"></i>
+            <p id="fileName">اضغط هنا لرفع الملف</p>
+            <input type="file" id="fileInput" hidden accept=".pdf,.docx">
+        </div>
+        <button class="btn-apply" onclick="submitApplication()" style="background: var(--primary); color: white;">تأكيد التقديم</button>
+    </div>
+</div>
+
+<!-- Notification -->
+<div id="notification">تم تقديم طلبك بنجاح!</div>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="logo" style="margin-bottom: 1.5rem;">DzJob.dz</div>
+    <div class="footer-socials">
+        <i class="fab fa-linkedin"></i>
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+    </div>
+    <p>© 2026 DzJob. جميع الحقوق محفوظة لولاية الجزائر.</p>
+</footer>
+
+<script>
+    // --- بيانات الوظائف (Mock Data) ---
+    const jobsData = [
+        { id: 1, title: "مطور واجهات Frontend", company: "Algiers Tech", state: "الجزائر", salary: 12, hours: 8, type: "دوام كامل" },
+        { id: 2, title: "مصمم جرافيك UI/UX", company: "Creative DZ", state: "وهران", salary: 8, hours: 6, type: "عن بعد" },
+        { id: 3, title: "مهندس شبكات", company: "Sonatrach", state: "بجاية", salary: 15, hours: 8, type: "دوام كامل" },
+        { id: 4, title: "مدير تسويق", company: "Yassir", state: "الجزائر", salary: 11, hours: 9, type: "هجين" },
+        { id: 5, title: "محاسب مالي", company: "Cevital", state: "بجاية", salary: 7, hours: 8, type: "دوام كامل" },
+        { id: 6, title: "كاتب محتوى", company: "Dz Media", state: "قسنطينة", salary: 4, hours: 4, type: "عمل حر" }
+    ];
+
+    // --- وظيفة عرض الوظائف ---
+    function displayJobs(jobs) {
+        const grid = document.getElementById('jobsGrid');
+        grid.innerHTML = '';
+        
+        jobs.forEach(job => {
+            const card = `
+                <div class="job-card reveal">
+                    <h3>${job.title}</h3>
+                    <p style="color: #94a3b8;"><i class="fas fa-building"></i> ${job.company}</p>
+                    <div class="job-info">
+                        <span><i class="fas fa-map-marker-alt"></i> ${job.state}</span>
+                        <span><i class="fas fa-money-bill-wave"></i> ${job.salary} مليون</span>
+                        <span><i class="fas fa-clock"></i> ${job.hours} س</span>
+                        <span><i class="fas fa-briefcase"></i> ${job.type}</span>
+                    </div>
+                    <button class="btn-apply" onclick="openModal('${job.title}')">قدّم الآن</button>
+                </div>
+            `;
+            grid.innerHTML += card;
+        });
+        reveal(); // تحديث تأثيرات الظهور
+    }
+
+    // --- محرك البحث والفلترة ---
+    function filterJobs() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const state = document.getElementById('stateFilter').value;
+        const salary = document.getElementById('salaryFilter').value;
+
+        const filtered = jobsData.filter(job => {
+            const matchSearch = job.title.toLowerCase().includes(search);
+            const matchState = state === "" || job.state === state;
+            let matchSalary = true;
+            if(salary === "5") matchSalary = job.salary < 5;
+            else if(salary === "10") matchSalary = job.salary >= 5 && job.salary <= 10;
+            else if(salary === "15") matchSalary = job.salary > 10;
+
+            return matchSearch && matchState && matchSalary;
+        });
+
+        displayJobs(filtered);
+    }
+
+    // --- Modal Logic ---
+    const modal = document.getElementById('applyModal');
+    let selectedJob = '';
+
+    function openModal(jobTitle) {
+        selectedJob = jobTitle;
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+        document.getElementById('fileName').innerText = 'اضغط هنا لرفع الملف';
+    }
+
+    // إظهار اسم الملف المرفوع
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+        if(e.target.files.length > 0) {
+            document.getElementById('fileName').innerText = e.target.files[0].name;
+            document.getElementById('fileName').style.color = '#8b5cf6';
+        }
+    });
+
+    // --- LocalStorage & Notifications ---
+    function submitApplication() {
+        const file = document.getElementById('fileInput').files[0];
+        if(!file) {
+            alert("يرجى اختيار ملف السيرة الذاتية أولاً");
+            return;
+        }
+
+        // حفظ البيانات محلياً كمحاكاة
+        const application = {
+            job: selectedJob,
+            fileName: file.name,
+            date: new Date().toLocaleDateString()
+        };
+        
+        let history = JSON.parse(localStorage.getItem('myApplications') || '[]');
+        history.push(application);
+        localStorage.setItem('myApplications', JSON.stringify(history));
+
+        closeModal();
+        showNotification();
+    }
+
+    function showNotification() {
+        const note = document.getElementById('notification');
+        note.style.display = 'block';
+        setTimeout(() => { note.style.display = 'none'; }, 3000);
+    }
+
+    // --- Scroll Animation Reveal ---
+    function reveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(el => {
+            const windowHeight = window.innerHeight;
+            const elementTop = el.getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                el.classList.add('active');
+            }
+        });
+    }
+
+    // --- Init ---
+    window.onload = () => {
+        // إخفاء الـ Loader
+        setTimeout(() => {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 500);
+        }, 1000);
+
+        displayJobs(jobsData);
+        window.addEventListener('scroll', reveal);
+    };
+</script>
